@@ -67,7 +67,7 @@ export default createRule({
         messageId: 'useUrlString',
         fix(fixer) {
           const urlText = node.expression.type === 'Literal' ?
-              String(node.expression.value).replace('$', '\\$').replace('`', '\\`') :
+              String(node.expression.value).replace(/\$/g, '\\$').replace(/`/g, '\\`') :
               `\${${sourceCode.getText(node.expression)}}`;
           const nodeText = `urlString\`${urlText}\``;
           const fixers: RuleFix[] = [fixer.replaceText(node, nodeText)];
